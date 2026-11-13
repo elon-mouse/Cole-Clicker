@@ -17,7 +17,8 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-Global="*uid://bgmxmub1gi2ek"
+Cole="*uid://bgmxmub1gi2ek"
+Gavin="*uid://bp3di0505lpqs"
 
 [display]
 

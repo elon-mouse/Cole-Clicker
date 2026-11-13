@@ -16,7 +16,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_yqjtg")
 
-[node name="CurserUpgrade" type="TextureButton" parent="." unique_id=1334855042]
+[node name="Gavin" type="TextureButton" parent="." unique_id=1334855042]
 custom_maximum_size = Vector2(100, 100)
 layout_mode = 0
 offset_right = 100.0
@@ -72,7 +72,9 @@ vertical_alignment = 1
 script = ExtResource("3_lnu2h")
 
 [connection signal="UpdateColeText" from="." to="Stats/CookieLabel" method="_on_game_update_cole_text"]
-[connection signal="button_up" from="CurserUpgrade" to="CurserUpgrade" method="_on_button_up"]
-[connection signal="pressed" from="CurserUpgrade" to="CurserUpgrade" method="_on_pressed"]
+[connection signal="UpdateGavinText" from="Gavin" to="OwnedItems/Cursers" method="_on_gavin_update_gavin_text"]
+[connection signal="button_up" from="Gavin" to="Gavin" method="_on_button_up"]
+[connection signal="pressed" from="Gavin" to="Gavin" method="_on_pressed"]
+[connection signal="gui_input" from="OwnedItems/Cursers" to="Gavin" method="_on_cursers_gui_input"]
 [connection signal="gui_input" from="OwnedItems/Cursers" to="OwnedItems/Cursers" method="_on_gui_input"]
 [connection signal="button_up" from="CenterContainer/Coles" to="." method="_on_click_button_button_up"]

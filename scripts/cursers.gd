@@ -1,11 +1,7 @@
 extends Label
 
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+@onready var cursers: Label = $"."
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func _on_gavin_update_gavin_text(amount, price) -> void:
+	cursers.text = str(amount) + " Gavins " + str(price)
