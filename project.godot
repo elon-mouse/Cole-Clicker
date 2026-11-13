@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 Cole="*uid://bgmxmub1gi2ek"
+Save="*uid://2qcyxfdkhemv"
 
 [display]
 

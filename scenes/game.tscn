@@ -25,17 +25,16 @@ texture_normal = ExtResource("2_lbhrr")
 stretch_mode = 0
 script = ExtResource("3_p57ef")
 
-[node name="OwnedItems" type="VBoxContainer" parent="." unique_id=1052225818]
+[node name="GavinLabel" type="VBoxContainer" parent="." unique_id=1052225818]
 layout_mode = 0
-mouse_filter = 2
 offset_left = 100.0
 offset_right = 1252.0
 offset_bottom = 28.0
+mouse_filter = 2
 alignment = 1
 
-[node name="Cursers" type="Label" parent="OwnedItems" unique_id=1493958845]
+[node name="Gavins" type="Label" parent="GavinLabel" unique_id=1493958845]
 layout_mode = 2
-mouse_filter = 2
 size_flags_horizontal = 0
 theme_override_font_sizes/font_size = 20
 text = "0 Gavins - Cost 20 Coles"
@@ -43,39 +42,38 @@ horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("3_iywne")
 
-[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1832859736]
+[node name="Coles" type="CenterContainer" parent="." unique_id=1832859736]
 layout_mode = 1
-mouse_filter = 2
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
-[node name="Coles" type="TextureButton" parent="CenterContainer" unique_id=794433604]
+[node name="Coles" type="TextureButton" parent="Coles" unique_id=794433604]
 custom_minimum_size = Vector2(200, 200)
 layout_mode = 2
 texture_normal = ExtResource("1_uwrxv")
 ignore_texture_size = true
 stretch_mode = 0
 
-[node name="Stats" type="VBoxContainer" parent="." unique_id=417651638]
+[node name="ColeLabel" type="VBoxContainer" parent="." unique_id=417651638]
 layout_mode = 1
-mouse_filter = 2
 anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 87.0
 grow_horizontal = 2
-
-[node name="CookieLabel" type="Label" parent="Stats" unique_id=2058151577]
-layout_mode = 2
 mouse_filter = 2
+
+[node name="ColeLabel" type="Label" parent="ColeLabel" unique_id=2058151577]
+layout_mode = 2
 theme_override_font_sizes/font_size = 40
 text = "0 Coles"
 horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("3_lnu2h")
 
-[connection signal="UpdateColeText" from="." to="Stats/CookieLabel" method="_on_game_update_cole_text"]
+[connection signal="UpdateColeText" from="." to="ColeLabel/ColeLabel" method="_on_game_update_cole_text"]
 [connection signal="button_up" from="Gavin" to="Gavin" method="_on_click_button_button_up"]
-[connection signal="button_up" from="CenterContainer/Coles" to="." method="_on_click_button_button_up"]
+[connection signal="button_up" from="Coles/Coles" to="." method="_on_click_button_button_up"]
