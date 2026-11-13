@@ -8,3 +8,4 @@ func _on_click_button_button_up() -> void:
 		gavins += 1
 		Global.coles -= price
 		price = round(price * 1.15)
+		Global.coles = Global.coles - price
