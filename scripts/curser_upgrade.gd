@@ -3,16 +3,20 @@ extends TextureButton
 var gavins = 0
 var price = 20
 
-signal UpdateGavinText
+@onready var gavin_label: Label = get_node("../OwnedItems/Cursers")
+@onready var game = get_parent()
 
-
-
+func _ready() -> void:
+	_update_gavin_text()
 
 func _on_click_button_button_up() -> void:
-	if Cole.coles >= price:
+	if game.coles >= price:
 		gavins += 1
-		Cole.coles -= price
+		game.coles -= price
 		price = round(price * 1.15)
-		Cole.coles = Global.coles - price
-		emit_signal("UpdateGavinText", gavins)
-		Cole.savedata()
+		_update_gavin_text()
+		game.emit_signal("UpdateColeText", game.coles)
+		game.savedata()
+
+func _update_gavin_text() -> void:
+	gavin_label.text = str(gavins) + " Gavins - Cost " + str(price) + " Coles"

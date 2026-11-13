@@ -7,7 +7,7 @@ var clickmatplyer = 1
 
 func _ready() -> void:
 	loaddata()
-	emit_signal("UpdateColeText", coles, "UpdateGavinText", Gavin.gavins)
+	emit_signal("UpdateColeText", coles)
 
 # Holy youtube tutral code for files
 func savedata():
