@@ -3,7 +3,9 @@
 [ext_resource type="Texture2D" uid="uid://d2fln7ui8kysu" path="res://RUID88482eb2bbc64625b098562b0869b789.png" id="1_uwrxv"]
 [ext_resource type="Script" uid="uid://bgmxmub1gi2ek" path="res://scripts/game.gd" id="1_yqjtg"]
 [ext_resource type="Texture2D" uid="uid://bdsqpr7kdjl1y" path="res://RUID87ef025643314b06a03a26b23f3cfffd.jpg" id="2_lbhrr"]
+[ext_resource type="Script" uid="uid://bd17ut6swy63g" path="res://scripts/cursers.gd" id="3_iywne"]
 [ext_resource type="Script" uid="uid://dwmjkxfuy2bis" path="res://scripts/label.gd" id="3_lnu2h"]
+[ext_resource type="Script" uid="uid://bp3di0505lpqs" path="res://scripts/curser_upgrade.gd" id="3_p57ef"]
 
 [node name="Game" type="Control" unique_id=785898018]
 layout_mode = 3
@@ -14,13 +16,14 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_yqjtg")
 
-[node name="ClickerUpgrade" type="TextureButton" parent="." unique_id=1334855042]
+[node name="CurserUpgrade" type="TextureButton" parent="." unique_id=1334855042]
 custom_maximum_size = Vector2(100, 100)
 layout_mode = 0
 offset_right = 100.0
 offset_bottom = 100.0
 texture_normal = ExtResource("2_lbhrr")
 stretch_mode = 0
+script = ExtResource("3_p57ef")
 
 [node name="OwnedItems" type="VBoxContainer" parent="." unique_id=1052225818]
 layout_mode = 0
@@ -33,9 +36,10 @@ alignment = 1
 layout_mode = 2
 size_flags_horizontal = 0
 theme_override_font_sizes/font_size = 20
-text = "0 Gavins"
+text = "0 Gavins - Cost 20 Coles"
 horizontal_alignment = 1
 vertical_alignment = 1
+script = ExtResource("3_iywne")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1832859736]
 layout_mode = 1
@@ -45,7 +49,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="ClickButton" type="TextureButton" parent="CenterContainer" unique_id=794433604]
+[node name="Coles" type="TextureButton" parent="CenterContainer" unique_id=794433604]
 custom_minimum_size = Vector2(200, 200)
 layout_mode = 2
 texture_normal = ExtResource("1_uwrxv")
@@ -68,4 +72,7 @@ vertical_alignment = 1
 script = ExtResource("3_lnu2h")
 
 [connection signal="UpdateColeText" from="." to="Stats/CookieLabel" method="_on_game_update_cole_text"]
-[connection signal="button_up" from="CenterContainer/ClickButton" to="." method="_on_click_button_button_up"]
+[connection signal="button_up" from="CurserUpgrade" to="CurserUpgrade" method="_on_button_up"]
+[connection signal="pressed" from="CurserUpgrade" to="CurserUpgrade" method="_on_pressed"]
+[connection signal="gui_input" from="OwnedItems/Cursers" to="OwnedItems/Cursers" method="_on_gui_input"]
+[connection signal="button_up" from="CenterContainer/Coles" to="." method="_on_click_button_button_up"]
