@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://co2pveiw3dnou"]
 
 [ext_resource type="Texture2D" uid="uid://d2fln7ui8kysu" path="res://RUID88482eb2bbc64625b098562b0869b789.png" id="1_uwrxv"]
+[ext_resource type="Script" uid="uid://bgmxmub1gi2ek" path="res://scripts/game.gd" id="1_yqjtg"]
 
 [node name="Game" type="Control" unique_id=785898018]
 layout_mode = 3
@@ -9,6 +10,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_yqjtg")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1832859736]
 layout_mode = 1
@@ -18,7 +20,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="TextureButton" type="TextureButton" parent="CenterContainer" unique_id=794433604]
+[node name="ClickButton" type="TextureButton" parent="CenterContainer" unique_id=794433604]
 custom_minimum_size = Vector2(200, 200)
 layout_mode = 2
 texture_normal = ExtResource("1_uwrxv")
@@ -38,3 +40,5 @@ theme_override_font_sizes/font_size = 40
 text = "0 Coles"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[connection signal="button_up" from="CenterContainer/ClickButton" to="." method="_on_click_button_button_up"]
