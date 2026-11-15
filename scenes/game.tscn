@@ -6,6 +6,8 @@
 [ext_resource type="Script" uid="uid://bd17ut6swy63g" path="res://scripts/cursers.gd" id="3_iywne"]
 [ext_resource type="Script" uid="uid://dwmjkxfuy2bis" path="res://scripts/label.gd" id="3_lnu2h"]
 [ext_resource type="Script" uid="uid://bp3di0505lpqs" path="res://scripts/curser_upgrade.gd" id="3_p57ef"]
+[ext_resource type="Texture2D" uid="uid://dpldkxhaqm8tu" path="res://RUIDd94b9636e6f84ea8ba97f8bd3cb67244.jpg" id="7_u5sy4"]
+[ext_resource type="Script" uid="uid://bctoxxtbjpp7w" path="res://scripts/felix.gd" id="8_gee14"]
 
 [node name="Game" type="Control" unique_id=785898018]
 layout_mode = 3
@@ -33,7 +35,7 @@ offset_bottom = 28.0
 mouse_filter = 2
 alignment = 1
 
-[node name="Gavins" type="Label" parent="GavinLabel" unique_id=1493958845]
+[node name="Gavin" type="Label" parent="GavinLabel" unique_id=1493958845]
 layout_mode = 2
 size_flags_horizontal = 0
 theme_override_font_sizes/font_size = 20
@@ -73,6 +75,30 @@ text = "0 Coles"
 horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("3_lnu2h")
+
+[node name="Felix" type="TextureButton" parent="." unique_id=918301367]
+custom_maximum_size = Vector2(100, 100)
+layout_mode = 0
+offset_top = 100.0
+offset_right = 100.0
+offset_bottom = 200.0
+texture_normal = ExtResource("7_u5sy4")
+stretch_mode = 0
+script = ExtResource("8_gee14")
+
+[node name="FelixLabel" type="VBoxContainer" parent="." unique_id=1536926181]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 100.0
+offset_right = 291.0
+offset_bottom = 140.0
+
+[node name="FelixLabel" type="Label" parent="FelixLabel" unique_id=1767047699]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "0 Felixes - Cost 100 Coles"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="UpdateColeText" from="." to="ColeLabel/ColeLabel" method="_on_game_update_cole_text"]
 [connection signal="button_up" from="Gavin" to="Gavin" method="_on_click_button_button_up"]

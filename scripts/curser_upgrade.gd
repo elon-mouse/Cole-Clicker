@@ -4,7 +4,7 @@ var gavins = 0
 var price = 20
 
 
-@onready var gavin: Label = $"../GavinLabel/Gavins"
+@onready var gavin: Label = $"../GavinLabel/Gavin"
 @onready var game = get_parent()
 
 func _ready() -> void:
