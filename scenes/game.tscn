@@ -3,11 +3,51 @@
 [ext_resource type="Texture2D" uid="uid://d2fln7ui8kysu" path="res://RUID88482eb2bbc64625b098562b0869b789.png" id="1_uwrxv"]
 [ext_resource type="Script" uid="uid://bgmxmub1gi2ek" path="res://scripts/cole.gd" id="1_yqjtg"]
 [ext_resource type="Texture2D" uid="uid://bdsqpr7kdjl1y" path="res://RUID87ef025643314b06a03a26b23f3cfffd.jpg" id="2_lbhrr"]
-[ext_resource type="Script" uid="uid://bd17ut6swy63g" path="res://scripts/gavinlabel.gd" id="3_iywne"]
 [ext_resource type="Script" uid="uid://dwmjkxfuy2bis" path="res://scripts/colelabel.gd" id="3_lnu2h"]
-[ext_resource type="Script" uid="uid://bp3di0505lpqs" path="res://scripts/gavin.gd" id="3_p57ef"]
+[ext_resource type="Script" uid="uid://67ptt8jn2aml" path="res://scripts/gavin.gd" id="3_p57ef"]
+[ext_resource type="Script" uid="uid://ck1j5ka7qug8o" path="res://scripts/gavin_label.gd" id="4_u5sy4"]
 [ext_resource type="Texture2D" uid="uid://dpldkxhaqm8tu" path="res://RUIDd94b9636e6f84ea8ba97f8bd3cb67244.jpg" id="7_u5sy4"]
-[ext_resource type="Script" uid="uid://bctoxxtbjpp7w" path="res://scripts/felix.gd" id="8_gee14"]
+
+[sub_resource type="GDScript" id="GDScript_u5sy4"]
+script/source = "extends TextureButton
+
+var felixes = 0
+var price = 100
+
+
+@onready var felix_label: Label = $\"../FelixLabel/FelixLabel\"
+@onready var game = get_parent()
+
+func _ready() -> void:
+	_update_felix_text()
+
+func _on_click_button_button_up() -> void:
+	if Cole.coles >= price:
+		felixes += 1
+		game.coles -= price
+		Cole.coles = game.coles
+		price = round(price * 1.15)
+		_update_felix_text()
+		game.UpdateColeText.emit(Cole.coles)
+		Save.savedata()
+
+func _update_felix_text() -> void:
+	felix_label.text = str(felixes) + \" felix - Cost \" + str(price) + \" Coles\"
+"
+
+[sub_resource type="GDScript" id="GDScript_gee14"]
+script/source = "extends Label
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
 
 [node name="Game" type="Control" unique_id=785898018]
 layout_mode = 3
@@ -42,7 +82,7 @@ theme_override_font_sizes/font_size = 20
 text = "0 Gavins - Cost 20 Coles"
 horizontal_alignment = 1
 vertical_alignment = 1
-script = ExtResource("3_iywne")
+script = ExtResource("4_u5sy4")
 
 [node name="Coles" type="CenterContainer" parent="." unique_id=1832859736]
 layout_mode = 1
@@ -84,7 +124,7 @@ offset_right = 100.0
 offset_bottom = 200.0
 texture_normal = ExtResource("7_u5sy4")
 stretch_mode = 0
-script = ExtResource("8_gee14")
+script = SubResource("GDScript_u5sy4")
 
 [node name="FelixLabel" type="VBoxContainer" parent="." unique_id=1536926181]
 layout_mode = 0
@@ -99,7 +139,9 @@ theme_override_font_sizes/font_size = 20
 text = "0 Felixes - Cost 100 Coles"
 horizontal_alignment = 1
 vertical_alignment = 1
+script = SubResource("GDScript_gee14")
 
 [connection signal="UpdateColeText" from="." to="ColeLabel/ColeLabel" method="_on_game_update_cole_text"]
-[connection signal="button_up" from="Gavin" to="Gavin" method="_on_click_button_button_up"]
+[connection signal="UpdateGavinText" from="Gavin" to="GavinLabel/GavinLabel" method="_on_gavin_update_gavin_text"]
+[connection signal="button_down" from="Gavin" to="Gavin" method="_on_button_down"]
 [connection signal="button_up" from="Coles/Coles" to="." method="_on_click_button_button_up"]

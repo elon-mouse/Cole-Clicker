@@ -18,8 +18,8 @@ config/icon="res://icon.svg"
 [autoload]
 
 Cole="*uid://bgmxmub1gi2ek"
-Gavin="*uid://bp3di0505lpqs"
 Save="*uid://2qcyxfdkhemv"
+Gavin="*uid://67ptt8jn2aml"
 
 [display]
 

@@ -1,17 +1,17 @@
 extends Control
 
-var coles = 0
-var clickmatplyer = 1
+var coles: int = 0
+var clickmatplyer: int = 1
 
 func _ready() -> void:
 	Save.loaddata()
-	coles = Cole.coles
-	emit_signal("UpdateColeText", coles)
+	UpdateColeText.emit(Cole.coles)
+	if has_node("Gavin"):
+		get_node("Gavin").UpdateGavinText.emit(Gavin.gavins, Gavin.price)
 
 signal UpdateColeText
 
 func _on_click_button_button_up() -> void:
-	coles = coles + 1 * clickmatplyer
-	Cole.coles = coles
-	emit_signal("UpdateColeText", coles)
+	Cole.coles += Cole.clickmatplyer
+	UpdateColeText.emit(Cole.coles)
 	Save.savedata()

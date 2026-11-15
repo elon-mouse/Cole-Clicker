@@ -1,24 +1,16 @@
-extends TextureButton
+extends Control
 
-var gavins = 0
-var price = 20
+var gavins: int = 0
+var price: int = 20
 
+signal UpdateGavinText
 
-@onready var gavin_label: Label = $"../GavinLabel/GavinLabel"
-@onready var game = get_parent()
-
-func _ready() -> void:
-	_update_gavin_text()
-
-func _on_click_button_button_up() -> void:
-	if game.coles >= price:
-		gavins += 1
-		game.coles -= price
-		Cole.coles = game.coles
-		price = round(price * 1.15)
-		_update_gavin_text()
-		game.emit_signal("UpdateColeText", game.coles)
+func _on_button_down() -> void:
+	if Cole.coles >= Gavin.price:
+		Cole.coles -= Gavin.price
+		Gavin.gavins += 1
+		Gavin.price = round(Gavin.price * 1.15)
+		Cole.clickmatplyer += 1
+		UpdateGavinText.emit(Gavin.gavins, Gavin.price)
+		get_parent().UpdateColeText.emit(Cole.coles)
 		Save.savedata()
-
-func _update_gavin_text() -> void:
-	gavin_label.text = str(gavins) + " Gavins - Cost " + str(price) + " Coles"
