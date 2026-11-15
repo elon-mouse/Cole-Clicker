@@ -1,7 +1,7 @@
 extends TextureButton
 
 var felixes = 0
-var price = 20
+var price = 100
 
 
 @onready var felix_label: Label = $"../FelixLabel/FelixLabel"

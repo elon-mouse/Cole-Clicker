@@ -1,5 +1,6 @@
 extends Node
 
+var gavins = 0
 var save_path = "user://userdata.save"
 
 # Holy youtube tutral code for files

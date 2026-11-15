@@ -4,7 +4,7 @@ var gavins = 0
 var price = 20
 
 
-@onready var gavin: Label = $"../GavinLabel/Gavin"
+@onready var gavin_label: Label = $"../GavinLabel/GavinLabel"
 @onready var game = get_parent()
 
 func _ready() -> void:
@@ -21,4 +21,4 @@ func _on_click_button_button_up() -> void:
 		Save.savedata()
 
 func _update_gavin_text() -> void:
-	gavin.text = str(gavins) + " Gavins - Cost " + str(price) + " Coles"
+	gavin_label.text = str(gavins) + " Gavins - Cost " + str(price) + " Coles"
