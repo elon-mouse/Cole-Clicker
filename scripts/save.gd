@@ -6,6 +6,7 @@ var save_path = "user://userdata.save"
 func savedata():
 	var data = {
 		"coles": Cole.coles,
+		"gavins": Gavin.gavins,
 	}
 	var file = FileAccess.open(save_path, FileAccess.WRITE)
 	file.store_var(data)
@@ -17,5 +18,6 @@ func loaddata():
 		file.close()
 		if typeof(data) == TYPE_DICTIONARY:
 			Cole.coles = data.get("coles", 0)
+			
 	else:
 		savedata()
