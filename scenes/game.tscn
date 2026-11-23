@@ -7,47 +7,7 @@
 [ext_resource type="Script" uid="uid://67ptt8jn2aml" path="res://scripts/gavin.gd" id="3_p57ef"]
 [ext_resource type="Script" uid="uid://ck1j5ka7qug8o" path="res://scripts/gavin_label.gd" id="4_u5sy4"]
 [ext_resource type="Texture2D" uid="uid://dpldkxhaqm8tu" path="res://RUIDd94b9636e6f84ea8ba97f8bd3cb67244.jpg" id="7_u5sy4"]
-
-[sub_resource type="GDScript" id="GDScript_u5sy4"]
-script/source = "extends TextureButton
-
-var felixes = 0
-var price = 100
-
-
-@onready var felix_label: Label = $\"../FelixLabel/FelixLabel\"
-@onready var game = get_parent()
-
-func _ready() -> void:
-	_update_felix_text()
-
-func _on_click_button_button_up() -> void:
-	if Cole.coles >= price:
-		felixes += 1
-		game.coles -= price
-		Cole.coles = game.coles
-		price = round(price * 1.15)
-		_update_felix_text()
-		game.UpdateColeText.emit(Cole.coles)
-		Save.savedata()
-
-func _update_felix_text() -> void:
-	felix_label.text = str(felixes) + \" felix - Cost \" + str(price) + \" Coles\"
-"
-
-[sub_resource type="GDScript" id="GDScript_gee14"]
-script/source = "extends Label
-
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-"
+[ext_resource type="Script" uid="uid://c8ucgx1o36pk5" path="res://scripts/felix_label.gd" id="8_gee14"]
 
 [node name="Game" type="Control" unique_id=785898018]
 layout_mode = 3
@@ -124,7 +84,6 @@ offset_right = 100.0
 offset_bottom = 200.0
 texture_normal = ExtResource("7_u5sy4")
 stretch_mode = 0
-script = SubResource("GDScript_u5sy4")
 
 [node name="FelixLabel" type="VBoxContainer" parent="." unique_id=1536926181]
 layout_mode = 0
@@ -139,9 +98,11 @@ theme_override_font_sizes/font_size = 20
 text = "0 Felixes - Cost 100 Coles"
 horizontal_alignment = 1
 vertical_alignment = 1
-script = SubResource("GDScript_gee14")
+script = ExtResource("8_gee14")
 
 [connection signal="UpdateColeText" from="." to="ColeLabel/ColeLabel" method="_on_game_update_cole_text"]
 [connection signal="UpdateGavinText" from="Gavin" to="GavinLabel/GavinLabel" method="_on_gavin_update_gavin_text"]
 [connection signal="button_down" from="Gavin" to="Gavin" method="_on_button_down"]
 [connection signal="button_up" from="Coles/Coles" to="." method="_on_click_button_button_up"]
+[connection signal="button_down" from="Felix" to="FelixLabel/FelixLabel" method="_on_felix_button_down"]
+[connection signal="toggled" from="Felix" to="FelixLabel/FelixLabel" method="_on_felix_toggled"]
