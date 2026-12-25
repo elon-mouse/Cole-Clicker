@@ -1,7 +1,7 @@
 extends Control
 
 var felixes: int = 0
-var price: int = 20
+var price: int = 100
 
 signal UpdateFelixText
 

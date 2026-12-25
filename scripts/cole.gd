@@ -12,6 +12,9 @@ func _ready() -> void:
 	if has_node("Felix"):
 		get_node("Felix").UpdateFelixText.emit(Felix.felixes, Felix.price)
 
+	if has_node("Ryan"):
+		get_node("Ryan").UpdateRyanText.emit(Ryan.ryans, Ryan.price)
+
 signal UpdateColeText
 
 func _on_click_button_button_up() -> void:

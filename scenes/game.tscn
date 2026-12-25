@@ -9,6 +9,9 @@
 [ext_resource type="Texture2D" uid="uid://dpldkxhaqm8tu" path="res://RUIDd94b9636e6f84ea8ba97f8bd3cb67244.jpg" id="7_u5sy4"]
 [ext_resource type="Script" uid="uid://bctoxxtbjpp7w" path="res://scripts/felix.gd" id="8_0tnpc"]
 [ext_resource type="Script" uid="uid://c8ucgx1o36pk5" path="res://scripts/felix_label.gd" id="8_gee14"]
+[ext_resource type="Texture2D" uid="uid://bmdj2ppmg4g6j" path="res://RUIDc67cdb5343384c7fa29397e6db93212a.jpg" id="10_kvpfn"]
+[ext_resource type="Script" uid="uid://be6edyhir253r" path="res://scripts/ryan_label.gd" id="11_dinhu"]
+[ext_resource type="Script" uid="uid://bflepxn075i6t" path="res://scripts/ryan.gd" id="11_kvuet"]
 
 [node name="Game" type="Control" unique_id=785898018]
 layout_mode = 3
@@ -97,10 +100,40 @@ offset_bottom = 140.0
 [node name="FelixLabel" type="Label" parent="FelixLabel" unique_id=1767047699]
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
-text = "0 Felixes - Price 20"
+text = "0 Felixes - Price 100"
 horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("8_gee14")
+
+[node name="Ryan" type="TextureButton" parent="." unique_id=684108679]
+custom_maximum_size = Vector2(100, 100)
+layout_mode = 0
+offset_top = 200.0
+offset_right = 100.0
+offset_bottom = 300.0
+texture_normal = ExtResource("10_kvpfn")
+stretch_mode = 0
+script = ExtResource("11_kvuet")
+
+[node name="RyanLabel" type="VBoxContainer" parent="." unique_id=35664163]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 200.0
+offset_right = 140.0
+offset_bottom = 240.0
+
+[node name="RyanLabel" type="Label" parent="RyanLabel" unique_id=966613074]
+layout_mode = 2
+text = "0 Ryans - Price 1000"
+script = ExtResource("11_dinhu")
+
+[node name="PerSecound" type="VBoxContainer" parent="." unique_id=2103766069]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PerSecound" type="Label" parent="PerSecound" unique_id=262837058]
+layout_mode = 2
 
 [connection signal="UpdateColeText" from="." to="ColeLabel/ColeLabel" method="_on_game_update_cole_text"]
 [connection signal="UpdateGavinText" from="Gavin" to="GavinLabel/GavinLabel" method="_on_gavin_update_gavin_text"]
@@ -108,3 +141,5 @@ script = ExtResource("8_gee14")
 [connection signal="button_up" from="Coles/Coles" to="." method="_on_click_button_button_up"]
 [connection signal="UpdateFelixText" from="Felix" to="FelixLabel/FelixLabel" method="_on_felix_update_felix_text"]
 [connection signal="button_down" from="Felix" to="Felix" method="_on_button_down"]
+[connection signal="UpdateRyanText" from="Ryan" to="RyanLabel/RyanLabel" method="_on_ryan_update_ryan_text"]
+[connection signal="button_down" from="Ryan" to="Ryan" method="_on_button_down"]

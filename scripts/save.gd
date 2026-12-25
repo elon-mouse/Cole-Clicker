@@ -6,11 +6,13 @@ var save_path = "user://userdata.save"
 func savedata():
 	var data = {
 		"coles": Cole.coles,
+		"click_multiplier": Cole.clickmatplyer,
 		"gavins": Gavin.gavins,
+		"gavin_price": Gavin.price,
 		"felixes": Felix.felixes,
 		"felix_price": Felix.price,
-		"price": Gavin.price,
-		"click_multiplier": Cole.clickmatplyer,
+		"ryans": Ryan.ryans,
+		"ryan_price": Ryan.price,
 	}
 	var file = FileAccess.open(save_path, FileAccess.WRITE)
 	file.store_var(data)
@@ -23,9 +25,11 @@ func loaddata():
 		if typeof(data) == TYPE_DICTIONARY:
 			Cole.coles = data.get("coles", 0)
 			Gavin.gavins = data.get("gavins", 0)
-			Gavin.price = data.get("price", 20)
+			Gavin.price = data.get("gavin_price", data.get("price", 20))
 			Felix.felixes = data.get("felixes", 0)
 			Felix.price = data.get("felix_price", 20)
+			Ryan.ryans = data.get("ryans", 0)
+			Ryan.price = data.get("ryan_price", 1000)
 			Cole.clickmatplyer = data.get("click_multiplier", 1 + Gavin.gavins + Felix.felixes)
 			
 	else:
