@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://67ptt8jn2aml" path="res://scripts/gavin.gd" id="3_p57ef"]
 [ext_resource type="Script" uid="uid://ck1j5ka7qug8o" path="res://scripts/gavin_label.gd" id="4_u5sy4"]
 [ext_resource type="Texture2D" uid="uid://dpldkxhaqm8tu" path="res://RUIDd94b9636e6f84ea8ba97f8bd3cb67244.jpg" id="7_u5sy4"]
+[ext_resource type="Script" uid="uid://bctoxxtbjpp7w" path="res://scripts/felix.gd" id="8_0tnpc"]
 [ext_resource type="Script" uid="uid://c8ucgx1o36pk5" path="res://scripts/felix_label.gd" id="8_gee14"]
 
 [node name="Game" type="Control" unique_id=785898018]
@@ -84,6 +85,7 @@ offset_right = 100.0
 offset_bottom = 200.0
 texture_normal = ExtResource("7_u5sy4")
 stretch_mode = 0
+script = ExtResource("8_0tnpc")
 
 [node name="FelixLabel" type="VBoxContainer" parent="." unique_id=1536926181]
 layout_mode = 0
@@ -95,7 +97,7 @@ offset_bottom = 140.0
 [node name="FelixLabel" type="Label" parent="FelixLabel" unique_id=1767047699]
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
-text = "0 Felixes - Cost 100 Coles"
+text = "0 Felixes - Price 20"
 horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("8_gee14")
@@ -104,5 +106,5 @@ script = ExtResource("8_gee14")
 [connection signal="UpdateGavinText" from="Gavin" to="GavinLabel/GavinLabel" method="_on_gavin_update_gavin_text"]
 [connection signal="button_down" from="Gavin" to="Gavin" method="_on_button_down"]
 [connection signal="button_up" from="Coles/Coles" to="." method="_on_click_button_button_up"]
-[connection signal="button_down" from="Felix" to="FelixLabel/FelixLabel" method="_on_felix_button_down"]
-[connection signal="toggled" from="Felix" to="FelixLabel/FelixLabel" method="_on_felix_toggled"]
+[connection signal="UpdateFelixText" from="Felix" to="FelixLabel/FelixLabel" method="_on_felix_update_felix_text"]
+[connection signal="button_down" from="Felix" to="Felix" method="_on_button_down"]

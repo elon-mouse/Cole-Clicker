@@ -7,6 +7,8 @@ func savedata():
 	var data = {
 		"coles": Cole.coles,
 		"gavins": Gavin.gavins,
+		"felixes": Felix.felixes,
+		"felix_price": Felix.price,
 		"price": Gavin.price,
 		"click_multiplier": Cole.clickmatplyer,
 	}
@@ -22,7 +24,9 @@ func loaddata():
 			Cole.coles = data.get("coles", 0)
 			Gavin.gavins = data.get("gavins", 0)
 			Gavin.price = data.get("price", 20)
-			Cole.clickmatplyer = data.get("click_multiplier", 1 + Gavin.gavins)
+			Felix.felixes = data.get("felixes", 0)
+			Felix.price = data.get("felix_price", 20)
+			Cole.clickmatplyer = data.get("click_multiplier", 1 + Gavin.gavins + Felix.felixes)
 			
 	else:
 		savedata()
