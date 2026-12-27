@@ -13,6 +13,8 @@ func savedata():
 		"felix_price": Felix.price,
 		"ryans": Ryan.ryans,
 		"ryan_price": Ryan.price,
+		"arman" : Arman.armans,
+		"arman_price" : Arman.price,
 	}
 	var file = FileAccess.open(save_path, FileAccess.WRITE)
 	file.store_var(data)
@@ -30,7 +32,8 @@ func loaddata():
 			Felix.price = data.get("felix_price", 20)
 			Ryan.ryans = data.get("ryans", 0)
 			Ryan.price = data.get("ryan_price", 1000)
-			Cole.clickmatplyer = data.get("click_multiplier", 1 + Gavin.gavins + Felix.felixes)
-			
+			Arman.armans = data.get("arman", 0)
+			Arman.price = data.get("arman_price", 1000)
+			Cole.clickmatplyer = data.get("click_multiplier", 1 + Gavin.gavins + 10 * Felix.felixes)
 	else:
 		savedata()

@@ -1,6 +1,6 @@
 extends Control
 
-var per_secound: int = 0
+
 var ryans: int = 0
 var price: int = 1000
 

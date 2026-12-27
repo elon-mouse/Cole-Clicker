@@ -12,6 +12,9 @@
 [ext_resource type="Texture2D" uid="uid://bmdj2ppmg4g6j" path="res://RUIDc67cdb5343384c7fa29397e6db93212a.jpg" id="10_kvpfn"]
 [ext_resource type="Script" uid="uid://be6edyhir253r" path="res://scripts/ryan_label.gd" id="11_dinhu"]
 [ext_resource type="Script" uid="uid://bflepxn075i6t" path="res://scripts/ryan.gd" id="11_kvuet"]
+[ext_resource type="Script" uid="uid://w6hiq0j5jqrg" path="res://scripts/arman.gd" id="13_kvuet"]
+[ext_resource type="Texture2D" uid="uid://c4btpagupgyyr" path="res://20260523_202649.jpg" id="13_trtic"]
+[ext_resource type="Script" uid="uid://dhnod0iotl8ci" path="res://scripts/arman_label.gd" id="15_ir15t"]
 
 [node name="Game" type="Control" unique_id=785898018]
 layout_mode = 3
@@ -127,13 +130,41 @@ layout_mode = 2
 text = "0 Ryans - Price 1000"
 script = ExtResource("11_dinhu")
 
-[node name="PerSecound" type="VBoxContainer" parent="." unique_id=2103766069]
+[node name="Arman" type="TextureButton" parent="." unique_id=770373688]
+custom_maximum_size = Vector2(100, 100)
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_top = 300.0
+offset_right = 100.0
+offset_bottom = 400.0
+texture_normal = ExtResource("13_trtic")
+stretch_mode = 0
+script = ExtResource("13_kvuet")
 
-[node name="PerSecound" type="Label" parent="PerSecound" unique_id=262837058]
+[node name="ArmanLabel" type="BoxContainer" parent="." unique_id=1468163534]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 300.0
+offset_right = 140.0
+offset_bottom = 340.0
+
+[node name="ArmanLabel" type="Label" parent="ArmanLabel" unique_id=1373727734]
 layout_mode = 2
+text = "0 Armans - Price 1000"
+script = ExtResource("15_ir15t")
+
+[node name="PerSecoundLabel" type="VBoxContainer" parent="." unique_id=2103766069]
+layout_mode = 0
+offset_left = 495.0
+offset_top = 128.0
+offset_right = 715.0
+offset_bottom = 168.0
+
+[node name="PerSecoundLabel" type="Label" parent="PerSecoundLabel" unique_id=262837058]
+layout_mode = 2
+text = "0 Coles Per Second"
+
+[node name="Timer" type="Timer" parent="." unique_id=593697326]
+autostart = true
 
 [connection signal="UpdateColeText" from="." to="ColeLabel/ColeLabel" method="_on_game_update_cole_text"]
 [connection signal="UpdateGavinText" from="Gavin" to="GavinLabel/GavinLabel" method="_on_gavin_update_gavin_text"]
@@ -143,3 +174,6 @@ layout_mode = 2
 [connection signal="button_down" from="Felix" to="Felix" method="_on_button_down"]
 [connection signal="UpdateRyanText" from="Ryan" to="RyanLabel/RyanLabel" method="_on_ryan_update_ryan_text"]
 [connection signal="button_down" from="Ryan" to="Ryan" method="_on_button_down"]
+[connection signal="UpdateArmanText" from="Arman" to="ArmanLabel/ArmanLabel" method="_on_arman_update_arman_text"]
+[connection signal="button_down" from="Arman" to="Arman" method="_on_button_down"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
