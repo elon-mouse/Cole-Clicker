@@ -1,7 +1,7 @@
 extends Control
 
 var armans: int = 0
-var price: int = 1000
+var price: int = 10000
 
 signal UpdateArmanText
 

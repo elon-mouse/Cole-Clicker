@@ -149,7 +149,7 @@ offset_bottom = 340.0
 
 [node name="ArmanLabel" type="Label" parent="ArmanLabel" unique_id=1373727734]
 layout_mode = 2
-text = "0 Armans - Price 1000"
+text = "0 Armans - Price 10000"
 script = ExtResource("15_ir15t")
 
 [node name="PerSecoundLabel" type="VBoxContainer" parent="." unique_id=2103766069]

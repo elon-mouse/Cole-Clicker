@@ -33,7 +33,7 @@ func loaddata():
 			Ryan.ryans = data.get("ryans", 0)
 			Ryan.price = data.get("ryan_price", 1000)
 			Arman.armans = data.get("arman", 0)
-			Arman.price = data.get("arman_price", 1000)
+			Arman.price = data.get("arman_price", 10000)
 			Cole.clickmatplyer = data.get("click_multiplier", 1 + Gavin.gavins + 10 * Felix.felixes)
 	else:
 		savedata()
